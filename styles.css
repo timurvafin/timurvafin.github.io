@@ -105,6 +105,14 @@ img { display: block; max-width: 100%; height: auto; }
   white-space: normal;
 }
 
+/* Outline chip — periods and skill-group labels */
+.chip--outline {
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  padding: 3px 11px;
+  white-space: normal;
+}
+
 .icon { display: block; line-height: 0; }
 .icon img { width: 32px; height: 32px; }
 
@@ -124,37 +132,46 @@ img { display: block; max-width: 100%; height: auto; }
 .job { margin-bottom: 60px; }
 .job:last-child { margin-bottom: 0; }
 
+.job__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
 .job__company {
   margin: 0;
   font: 400 48px/53px Manrope, Arial, sans-serif;
 }
 
-.job__role {
+/* One position inside a company: title on the left, achievements on the right */
+.role {
+  padding-top: 32px;
+  border-top: 1px solid var(--soft-border);
+  margin-bottom: 32px;
+}
+
+.role:first-of-type { border-top: 0; padding-top: 0; }
+.role:last-child { margin-bottom: 0; }
+
+.role__title {
   margin-bottom: 4px;
   font-size: 20px;
+  line-height: 24px;
   font-weight: 700;
   color: var(--blue);
 }
 
-.job__period {
-  margin-bottom: 24px;
-  color: var(--muted);
-}
-
-.list {
-  margin: 0 0 24px;
-  padding-left: 20px;
-}
-
-.list li { margin-bottom: 8px; }
-.list li:last-child { margin-bottom: 0; }
+.role__period { margin: 0; color: var(--muted); }
 
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px 20px;
-  margin-top: 32px;
 }
+
+.facts:not(:first-child) { margin-top: 32px; }
 
 /* ---------- Education ---------- */
 
@@ -174,25 +191,25 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 8px;
 }
 
-/* ---------- Competencies ---------- */
+/* ---------- Competencies: group label on the left, numbered list on the right ---------- */
 
-.cards { display: grid; gap: 8px; }
-
-.card {
-  padding: 16px;
-  background: var(--soft-bg);
-  border: 1px solid var(--soft-border);
-  border-radius: 4px;
+.skillrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: 24px 0;
+  border-top: 1px solid var(--soft-border);
 }
 
-.card__title {
+.skillrow:first-of-type { border-top: 0; padding-top: 0; }
+
+.skillrow__list {
   margin: 0;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: 700;
+  padding-left: 20px;
 }
 
-.card__sub { margin: 8px 0 0; }
+.skillrow__list li { margin-bottom: 4px; }
+.skillrow__list li:last-child { margin-bottom: 0; }
 
 /* ---------- Footer ---------- */
 
@@ -217,12 +234,15 @@ img { display: block; max-width: 100%; height: auto; }
 
   .grid { grid-template-columns: 1fr; gap: 24px; }
   .facts { grid-template-columns: 1fr; gap: 24px; }
+  .skillrow { grid-template-columns: 1fr; gap: 12px; }
 
   .hero { padding-bottom: 40px; }
   .hero__name { margin-bottom: 32px; }
   .hero__top { justify-content: flex-start; }
 
   .job__company { font-size: 32px; line-height: 38px; }
+  .job__head { gap: 12px; margin-bottom: 24px; }
+  .role { padding-top: 24px; margin-bottom: 24px; }
 
   .section { padding: 40px 0 20px; }
   .job { margin-bottom: 40px; }
