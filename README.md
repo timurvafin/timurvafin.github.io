@@ -5,7 +5,9 @@
 
 - `index.html` — вся разметка страницы
 - `styles.css` — стили (сетка 1160px, две колонки по 560px, шрифт Manrope)
-- `assets/` — SVG-логотип имени, иконки, favicon, og-картинка
+- `assets/` — иконки, favicon, og-картинка; `name.svg` — исходник имени (в страницу вставлен инлайн, для анимации по буквам)
+- `assets/gsap.min.js` — GSAP 3 (вендор, без CDN); обновление: `curl -sSL -o assets/gsap.min.js https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js`
+- `assets/hero-anim.js` — анимация hero при загрузке; тот же таймлайн использует sting-видео в хабе (`projects/timurv-ru/video/`)
 - `CNAME` — кастомный домен `timurv.ru`
 
 ## Локальный просмотр

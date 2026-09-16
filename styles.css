@@ -62,7 +62,11 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .hero__name { margin: 0 0 60px; }
-.hero__name img { width: 100%; }
+.hero__name svg { width: 100%; height: auto; display: block; }
+/* Hidden until hero-anim.js plays; no JS or reduced motion → visible as is */
+@media (prefers-reduced-motion: no-preference) {
+  .js .name__letter, .js .hero__tags .chip, .js .hero__about p, .js .hero__top { opacity: 0; }
+}
 
 .hero__tags {
   display: flex;
