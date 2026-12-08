@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Внедрение AI-агентной разработки — Тимур Вафин</title>
+<meta name="description" content="Захожу в инженерную команду на 10–12 недель, перевожу разработку на AI-агентов и ухожу. До и после меряю на данных Git и трекера.">
+<link rel="canonical" href="https://timurv.ru/fde/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timurv.ru/fde/">
+<meta property="og:title" content="Внедрение AI-агентной разработки — Тимур Вафин">
+<meta property="og:description" content="10–12 недель в вашей команде: замер, пилот с агентами, передача. Результат на ваших данных.">
+<meta property="og:image" content="https://timurv.ru/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap&subset=cyrillic,latin">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .fde-title { margin: 0 0 32px; font: 400 56px/62px Manrope, Arial, sans-serif; }
+  .fde-back { color: #fff; text-decoration: none; margin-right: auto; }
+  .fde-back:hover { text-decoration: underline; }
+  .fde-hero__lead { font-size: 20px; line-height: 30px; }
+  .rows { border-top: 1px solid var(--soft-border); }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--soft-border);
+  }
+  .row p { margin-bottom: 8px; }
+  .row p:last-child { margin-bottom: 0; }
+  .row__src { color: var(--muted); font-size: 14px; line-height: 20px; }
+  .row__src a { color: var(--blue); }
+  .num { color: var(--blue); font-weight: 700; }
+  .note { margin-top: 32px; padding: 24px; background: var(--soft-bg); border: 1px solid var(--soft-border); }
+  .sources { font-size: 14px; line-height: 22px; color: var(--muted); padding-left: 20px; }
+  .sources a { color: var(--blue); word-break: break-word; }
+  .text p { max-width: 760px; }
+  @media (max-width: 960px) {
+    .fde-title { font-size: 34px; line-height: 40px; }
+    .fde-hero__lead { font-size: 18px; line-height: 27px; }
+    .row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero__top">
+      <a class="fde-back" href="/">← Тимур Вафин</a>
+      <a class="chip chip--light" href="https://t.me/timurv" target="_blank" rel="noopener">Telegram @timurv</a>
+    </div>
+
+    <h1 class="fde-title">Внедрение AI-агентной разработки в&nbsp;команду</h1>
+
+    <div class="grid">
+      <div class="hero__tags">
+        <span class="chip chip--dark">Forward-deployed engineer</span>
+        <span class="chip chip--dark">10–12 недель</span>
+        <span class="chip chip--dark">Claude Code, Codex</span>
+        <span class="chip chip--dark">Замер до и после</span>
+      </div>
+      <div>
+        <p class="fde-hero__lead">
+          Захожу в инженерную команду, перевожу её работу на агентов и ухожу.
+          Результат показываю на ваших цифрах из Git и трекера, а не на чужих
+          презентациях.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Откуда формат</h2>
+    <div class="grid">
+      <div class="text">
+        <p>
+          Forward-deployed engineer (FDE) — инженер, которого встраивают
+          прямо в команду клиента. Роль появилась в Palantir, сейчас такие
+          инженеры есть у OpenAI, Anthropic и Scale AI. FDE пишет код
+          у клиента и отвечает за то, что заработало. Отчёт с рекомендациями
+          результатом не считается.
+        </p>
+      </div>
+      <div class="text">
+        <p>
+          В OpenAI формулируют так: «we should always be temporary», мы всегда
+          должны быть временными. Я работаю так же, только с одной задачей:
+          разработка через агентов. Лицензии не продаю. Инструмент выбираете
+          вы, я ставлю процесс и ухожу, когда команда справляется сама.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Как идёт работа</h2>
+    <div class="facts">
+      <div class="fact">
+        <p class="lead">Недели 1–2. Замер</p>
+        <p>Считаю базу по истории Git и трекера за 2–3 месяца, ждать новых
+          данных не нужно. Смотрю, где теряется время: в коде, ревью, тестах
+          или согласованиях. Разбираю доступы и требования безопасности.</p>
+      </div>
+      <div class="fact">
+        <p class="lead">Недели 3–8. Пилот</p>
+        <p>Одна команда работает с агентами каждый день: план, код, тесты,
+          ревью. Пишу правила, skills и MCP-подключения под ваш код. Сижу
+          в задачах вместе с командой.</p>
+      </div>
+      <div class="fact">
+        <p class="lead">Недели 9–12. Передача</p>
+        <p>Готовлю внутреннего владельца процесса, помогаю перенести практику
+          в соседние команды, повторяю замер. Дальше вы работаете без меня.</p>
+      </div>
+      <div class="fact">
+        <p class="lead">Занятость</p>
+        <p>2–3 дня в неделю, удалённо. Если нужно, приезжаю на старт.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Что меряем до и после</h2>
+    <div class="rows">
+      <div class="row"><p class="lead">PR на разработчика в неделю</p><p>Принятые (merged) PR из Git</p></div>
+      <div class="row"><p class="lead">Время до первого коммита</p><p>От «взял задачу» в трекере до первого коммита по ней</p></div>
+      <div class="row"><p class="lead">Ожидание ревью</p><p>От открытия PR до merge, отдельно — время до первого комментария</p></div>
+      <div class="row"><p class="lead">Срок поставки (lead time)</p><p>От «взял задачу» до релиза</p></div>
+      <div class="row"><p class="lead">Откаты и hotfix</p><p>Revert и срочные исправления после релиза</p></div>
+      <div class="row"><p class="lead">PR без доработок</p><p>Доля PR, принятых с первого раза</p></div>
+    </div>
+    <p class="note">
+      Строки кода не считаю. С агентами их становится больше всегда,
+      а задач до релиза доезжает столько же. Это видно в исследованиях ниже.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Чего ждать: что показывают исследования</h2>
+    <div class="text">
+      <p>
+        «В 4 раза больше PR» я не обещаю. Ни одно исследование с контрольной
+        группой такого не показало. Вот что есть на самом деле, включая
+        неудобные результаты.
+      </p>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div>
+          <p class="lead">Microsoft, 2026: Claude Code и Copilot CLI</p>
+          <p class="row__src">Десятки тысяч инженеров, сравнение с расчётной контрольной группой. Авторы из Microsoft. <a href="https://arxiv.org/abs/2607.01418">arXiv 2607.01418</a></p>
+        </div>
+        <p><span class="num">+24%</span> принятых PR на инженера (95% интервал: от +14,5 до +33,7%). Эффект держится все 4 месяца наблюдения.</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">Cui и др.: Microsoft, Accenture, компания из Fortune 100</p>
+          <p class="row__src">4 867 разработчиков, три рандомизированных эксперимента, GitHub Copilot. MIT, Princeton, Wharton, Microsoft. <a href="https://papers.ssrn.com/abstract=4945566">SSRN 4945566</a></p>
+        </div>
+        <p><span class="num">+26%</span> завершённых задач (PR). У junior и новичков эффект сильный, у senior статистически не значим.</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">Chen и Stratton, Гарвард, 2026</p>
+          <p class="row__src">655 компаний, 720 тысяч сотрудников, данные GitHub и Jira до и после внедрения. <a href="https://fion.ac/jellyfish.pdf">PDF</a></p>
+        </div>
+        <p>С агентами принятых PR <span class="num">+26%</span>, а закрытых задач в Jira только <span class="num">+14%</span>, и это на грани значимости. Путь PR от отправки на ревью до merge стал дольше на <span class="num">56%</span>.</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">Google, 2024</p>
+          <p class="row__src">96 инженеров Google, рандомизированный эксперимент. <a href="https://arxiv.org/abs/2410.12944">arXiv 2410.12944</a></p>
+        </div>
+        <p>Задача решается примерно на <span class="num">21%</span> быстрее.</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">METR, 2025</p>
+          <p class="row__src">16 опытных open-source разработчиков, 246 задач в их собственных репозиториях. Независимая некоммерческая организация. <a href="https://arxiv.org/abs/2507.09089">arXiv 2507.09089</a></p>
+        </div>
+        <p>С AI задачи заняли на <span class="num">19%</span> больше времени. Сами участники при этом считали, что ускорились на 20%.</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">DORA 2024, Google Cloud</p>
+          <p class="row__src">Опрос 39 000+ специалистов, корреляция. <a href="https://services.google.com/fh/files/misc/2024_final_dora_report.pdf">Отчёт, рис. 10</a></p>
+        </div>
+        <p>На каждые +25% внедрения AI скорость поставки <span class="num">−1,5%</span>, стабильность <span class="num">−7,2%</span>. В отчёте 2025 года связь со скоростью стала положительной, а нестабильность по-прежнему растёт.</p>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">Jellyfish и OpenAI, 2025</p>
+          <p class="row__src">500+ компаний, корреляция. Оба автора продают AI или аналитику. <a href="https://jellyfish.co/blog/jellyfish-openai-team-up-to-measure-impact-of-ai-coding-tools/">Блог Jellyfish</a></p>
+        </div>
+        <p>Команды, где AI используют все, делают 2,90 PR на инженера против 1,36 там, где не использует никто. Cycle time 12,7 часа против 16,7. Доля PR с исправлением багов 9,5% против 7,5%. Это не доказывает, что рост дал AI: сильные команды и так берут новое раньше.</p>
+      </div>
+    </div>
+    <p class="note">
+      Если коротко: в строгих исследованиях кода и PR становится больше
+      примерно на четверть. До релиза доезжает меньше, потому что узкое место
+      переезжает в ревью, тесты и согласования. Поэтому я работаю со всей
+      цепочкой до релиза, а не только с тем, как пишется код.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Кто я</h2>
+    <div class="grid">
+      <div class="text">
+        <p>
+          20+ лет в разработке. 19 лет был сооснователем и CTO софтверной
+          студии с командами в России, США, Канаде и Европе. Вырастил 150+
+          разработчиков, ввёл code review, CI/CD и trunk-based development.
+        </p>
+      </div>
+      <div class="text">
+        <p>
+          Сейчас свою работу веду через агентов: план, код, проверка, со skills,
+          субагентами и MCP. Знаю на себе, где агент ускоряет, а где
+          приходится переделывать за ним. Подробно — в <a href="/">резюме</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Кому подходит</h2>
+    <div class="facts">
+      <div class="fact">
+        <p class="lead">Подходит</p>
+        <p>Команда от 5 разработчиков. Есть Git и трекер с историей.
+          Агентов уже купили, а заметной разницы нет. Руководство готово
+          дать доступ к коду и решить вопрос с безопасностью.</p>
+      </div>
+      <div class="fact">
+        <p class="lead">Не подходит</p>
+        <p>Нужна стратегия на слайдах без изменений в работе. Или нужен
+          гарантированный множитель: его не обещаю, обещаю честный замер.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Источники</h2>
+    <ul class="sources">
+      <li>Palantir, вакансия Forward Deployed Software Engineer: <a href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37">jobs.lever.co/palantir</a></li>
+      <li>OpenAI, Colin Jarvis о модели FDE, The Next Web, 23.09.2026: <a href="https://thenextweb.com/news/openai-colin-jarvis-enterprise-ai-deployment-fde-humanx">thenextweb.com</a></li>
+      <li>Anthropic, вакансия Forward Deployed Engineer, Applied AI (снята в июне 2026): <a href="https://builtin.com/job/forward-deployed-engineer/7698230">builtin.com</a></li>
+      <li>Murphy-Hill и др., Microsoft, 2026: <a href="https://arxiv.org/abs/2607.01418">arxiv.org/abs/2607.01418</a></li>
+      <li>Cui, Demirer, Jaffe и др., Management Science: <a href="https://papers.ssrn.com/abstract=4945566">papers.ssrn.com/abstract=4945566</a></li>
+      <li>Chen, Stratton, Harvard, версия 19.11.2026: <a href="https://fion.ac/jellyfish.pdf">fion.ac/jellyfish.pdf</a></li>
+      <li>Paradis и др., Google, 2024: <a href="https://arxiv.org/abs/2410.12944">arxiv.org/abs/2410.12944</a></li>
+      <li>METR, 2025: <a href="https://arxiv.org/abs/2507.09089">arxiv.org/abs/2507.09089</a>; обновление 02.2026: <a href="https://metr.org/blog/2026-02-24-uplift-update/">metr.org</a></li>
+      <li>DORA 2024: <a href="https://services.google.com/fh/files/misc/2024_final_dora_report.pdf">отчёт PDF</a>; DORA 2025: <a href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">отчёт PDF</a></li>
+      <li>Jellyfish и OpenAI, 2025: <a href="https://jellyfish.co/blog/jellyfish-openai-team-up-to-measure-impact-of-ai-coding-tools/">jellyfish.co</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__row">
+      <a class="chip chip--light" href="https://t.me/timurv" target="_blank" rel="noopener">Telegram @timurv</a>
+      <a class="chip chip--light" href="mailto:me@timurv.ru">me@timurv.ru</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
