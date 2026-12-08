@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умный дом на Home Assistant — Тимур Вафин</title>
+<meta name="description" content="Проектирую и настраиваю умный дом на Home Assistant, после сдачи веду систему: проверка каждую неделю и короткий отчёт. Частные дома и квартиры.">
+<link rel="canonical" href="https://timurv.ru/smarthome/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timurv.ru/smarthome/">
+<meta property="og:title" content="Умный дом на Home Assistant — Тимур Вафин">
+<meta property="og:description" content="Проект, настройка и поддержка умного дома. Сервер стоит у вас дома, проверка каждую неделю.">
+<meta property="og:image" content="https://timurv.ru/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap&subset=cyrillic,latin">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* /smarthome/ — page-scoped rules on top of /styles.css, same system as /fde/:
+     ink head rule + light row rules, numbered steps, text measure ~65–70 chars.
+     No shadows, fills, gradients or icons. */
+  :root {
+    --rule: #e6e6e6;
+    --measure: 42em;
+  }
+
+  /* ---------- Hero ---------- */
+  .sh-back { color: #fff; text-decoration: none; margin-right: auto; }
+  .sh-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sh-title {
+    margin: 0 0 40px;
+    max-width: 15em;
+    font: 400 56px/62px Manrope, Arial, sans-serif;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .sh-hero__lead { font-size: 20px; line-height: 30px; }
+  .hero .grid p { max-width: var(--measure); }
+
+  /* ---------- Sections ---------- */
+  main .section { padding: 64px 0; }
+  .section__title { margin-bottom: 32px; text-wrap: balance; }
+  .section__title--key { color: var(--ink); font-size: 32px; line-height: 40px; max-width: 20em; }
+  .text p { max-width: var(--measure); }
+  .text + .rows, .text + .list { margin-top: 32px; }
+  .rows + .text, .list + .text { margin-top: 32px; }
+  h3.sub { margin: 48px 0 16px; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--ink); }
+
+  /* ---------- Ruled rows: label | text ---------- */
+  .rows { border-top: 1px solid var(--ink); }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    padding: 20px 0 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row p { margin: 0 0 8px; max-width: var(--measure); }
+  .row p:last-child { margin-bottom: 0; }
+  .row > .lead { margin: 0; }
+  .row__note { color: var(--muted); }
+
+  /* ---------- Ruled list: one line per item ---------- */
+  .list {
+    max-width: var(--measure);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .list li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .list b { font-weight: 700; }
+
+  /* ---------- Process: big numbered steps ---------- */
+  .steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .step__head { display: flex; align-items: baseline; gap: 24px; }
+  .step__num,
+  .step__title { font: 400 48px/53px Manrope, Arial, sans-serif; }
+  .step__num { color: var(--blue); font-variant-numeric: tabular-nums; }
+  .step__title { margin: 0; }
+  .step__body { padding-top: 20px; }
+  .step__body p { margin: 0; max-width: var(--measure); }
+  .step__body p + p { margin-top: 12px; }
+
+  /* ---------- CTA ---------- */
+  .sh-cta { padding: 12px 20px; font-weight: 700; }
+  .sh-cta-hint { font-size: 14px; line-height: 20px; opacity: .85; margin-top: 12px; }
+  .chip--light:hover { background: #eceeff; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid var(--blue);
+    border-radius: 2px;
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn--fill { background: var(--blue); color: #fff; }
+  .btn:hover { background: #eceeff; }
+  .btn--fill:hover { background: #363bc4; }
+  .inline-cta { margin-top: 32px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .hero a:focus-visible, .footer a:focus-visible { outline-color: #fff; }
+  main a { color: var(--blue); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+
+  /* ---------- Asides ---------- */
+  .note {
+    margin: 32px 0 0;
+    padding: 2px 0 2px 20px;
+    border-left: 2px solid var(--blue);
+    max-width: var(--measure);
+  }
+  .note--plain { border-left: 0; padding-left: 0; color: var(--muted); }
+  .note--plain + .note--plain { margin-top: 12px; }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 960px) {
+    .sh-title { margin-bottom: 24px; font-size: 34px; line-height: 40px; }
+    .sh-hero__lead { font-size: 18px; line-height: 27px; }
+    main .section { padding: 40px 0; }
+    .section__title { margin-bottom: 24px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .step { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px 0; }
+    .step__head { gap: 16px; }
+    .step__num,
+    .step__title { font-size: 32px; line-height: 38px; }
+    .step__body { padding-top: 0; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .sh-title { font-size: 32px; line-height: 38px; }
+    .step__num, .step__title { font-size: 26px; line-height: 32px; }
+    .section__title--key { font-size: 26px; line-height: 32px; }
+    .hero__tags { display: none; }
+  }
+
+  @media (pointer: coarse) {
+    .hero .chip--light, .footer .chip { padding: 10px 16px; }
+    .sh-back { padding: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero__top">
+      <a class="sh-back" href="/">← Тимур Вафин</a>
+    </div>
+
+    <h1 class="sh-title">Умный дом на&nbsp;Home Assistant: проект, настройка, поддержка</h1>
+
+    <div class="grid">
+      <div class="hero__tags">
+        <span class="chip chip--dark">Частные дома и&nbsp;квартиры</span>
+        <span class="chip chip--dark">Сервер стоит у&nbsp;вас дома</span>
+        <span class="chip chip--dark">Проверка каждую неделю</span>
+      </div>
+      <div>
+        <p class="sh-hero__lead">
+          Умный дом обычно сдают и&nbsp;уходят. Через месяц датчик теряет связь,
+          обновление ломает сценарий, а&nbsp;управление расползается по&nbsp;пяти
+          приложениям. Я проектирую и&nbsp;настраиваю систему, а&nbsp;после сдачи могу
+          её вести: раз в&nbsp;неделю проверка и&nbsp;короткий отчёт.
+        </p>
+        <p>
+          Всё работает на&nbsp;Home Assistant. Это открытая бесплатная программа,
+          она стоит на&nbsp;небольшом сервере у&nbsp;вас дома. Так устроен и&nbsp;мой дом,
+          ниже покажу его подробно.
+        </p>
+        <p><a class="chip chip--light sh-cta" href="https://t.me/timurv" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a></p>
+        <p class="sh-cta-hint">Удалённо по&nbsp;России, выезд — Казань и&nbsp;пригороды.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Что делаю</h2>
+    <div class="rows">
+      <div class="row">
+        <p class="lead">Проект и&nbsp;настройка с&nbsp;нуля</p>
+        <div>
+          <p>Для дома на&nbsp;стройке или в&nbsp;ремонте. Вместе составляем список
+            сценариев. Я подбираю оборудование, пишу задание электрику
+            и&nbsp;настраиваю Home Assistant. Сдаю по&nbsp;списку: каждый сценарий
+            проверяем вместе.</p>
+          <p class="row__note">Монтаж делают ваши электрики, в&nbsp;Казани могу привести своих.</p>
+        </div>
+      </div>
+      <div class="row">
+        <p class="lead">Аудит и&nbsp;доводка</p>
+        <p>Умный дом уже есть, но&nbsp;работает плохо: сценарии срабатывают через
+          раз, устройства отваливаются, у&nbsp;каждого своё приложение. Сначала
+          смотрю систему и&nbsp;пишу список: что чинится настройкой, что придётся
+          заменить, что лучше не&nbsp;трогать. Потом чиню и&nbsp;свожу управление
+          в&nbsp;Home Assistant, насколько позволяет оборудование.</p>
+      </div>
+      <div class="row">
+        <p class="lead">Поддержка</p>
+        <div>
+          <p>Раз в&nbsp;неделю систему проверяют по&nbsp;списку: обновления, резервные
+            копии, связь устройств, ошибки в&nbsp;журналах, ключевые сценарии. Вы
+            получаете короткий отчёт: что в&nbsp;порядке, что исправлено, что решать
+            вам. Проверку выполняет AI&#8209;агент, отчёт читаю я и&nbsp;сам решаю, что менять.</p>
+          <p class="row__note">Это не&nbsp;круглосуточное дежурство. О&nbsp;протечке или тревоге
+            система сообщает вам сама, сразу.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title section__title--key">Пример: мой дом</h2>
+    <div class="text">
+      <p>Загородный дом под Казанью. Я&nbsp;в&nbsp;нём живу и&nbsp;веду систему сам,
+        поэтому все ошибки сначала нахожу на&nbsp;себе.</p>
+    </div>
+    <ul class="list">
+      <li>Home Assistant на&nbsp;небольшом сервере, 44&nbsp;устройства Zigbee, около
+        60&nbsp;автоматизаций — правил вида «случилось это — сделай то».</li>
+      <li><b>Отопление и&nbsp;тёплый пол.</b> Все уехали — котёл уходит в&nbsp;эко,
+        кто-то вернулся — в&nbsp;комфорт. Ночью и&nbsp;утром свои режимы.</li>
+      <li><b>Вода.</b> Датчики протечки на&nbsp;кухне, в&nbsp;ванной и&nbsp;в&nbsp;котельной,
+        кран с&nbsp;приводом перекрывает воду сам. Чтобы кран не&nbsp;закис, система
+        раз в&nbsp;неделю его прокручивает.</li>
+      <li>Охрана, камеры, ворота, звонок у&nbsp;калитки.</li>
+      <li>Свет в&nbsp;доме и&nbsp;на&nbsp;участке, полив по&nbsp;погоде, бризеры, музыка,
+        робот-пылесос.</li>
+      <li>Доступ с&nbsp;телефона откуда угодно, резервная копия каждый день,
+        свой экран управления.</li>
+    </ul>
+    <p class="note">Без интернета работает не&nbsp;всё. Свет и&nbsp;защита от&nbsp;протечки
+      останутся: они работают внутри дома. Голосовые колонки у&nbsp;меня — Яндекс
+      Станции, им нужно облако Яндекса. Котёл тоже управляется через облако
+      производителя, без интернета он греет по&nbsp;своей программе.</p>
+
+    <h3 class="sub">Что нашла еженедельная проверка</h3>
+    <div class="text">
+      <p>С&nbsp;октября 2026 года дом раз в&nbsp;неделю проверяет AI&#8209;агент.
+        К&nbsp;декабрю набралось семь отчётов. Вот что в&nbsp;них было:</p>
+    </div>
+    <ul class="list">
+      <li>Интеграция колонки зациклилась: тысячи ошибок в&nbsp;час, нагрузка
+        на&nbsp;сервер росла. Снаружи всё выглядело исправным.</li>
+      <li>Датчик протечки в&nbsp;ванной держался на&nbsp;слабой связи. Я&nbsp;узнал
+        об&nbsp;этом из&nbsp;отчёта, а&nbsp;не&nbsp;в&nbsp;день протечки.</li>
+      <li>Свет на&nbsp;рассвете включался и&nbsp;тут же гас: ошибка в&nbsp;расчёте
+        времени. Исправили и&nbsp;закрепили тестом, чтобы не&nbsp;вернулась.</li>
+      <li>Старый диск сервера стал тормозить и&nbsp;ронять систему. Заменил
+        на&nbsp;быстрый, нагрузка на&nbsp;диск упала с&nbsp;30–50&nbsp;% до&nbsp;полутора.</li>
+      <li>Обновления ставлю с&nbsp;отставанием на&nbsp;одну версию: пусть ошибки
+        свежей сначала найдут другие.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Как идёт работа</h2>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__head"><span class="step__num">1</span><h3 class="step__title">Разговор</h3></div>
+        <div class="step__body">
+          <p>Рассказываете о&nbsp;доме и&nbsp;о&nbsp;том, чего хотите. Я спрашиваю
+            и&nbsp;говорю, что получится, чего делать не&nbsp;стоит и&nbsp;сколько
+            примерно это стоит, работа и&nbsp;оборудование отдельно.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__num">2</span><h3 class="step__title">Проект</h3></div>
+        <div class="step__body">
+          <p>Список сценариев, список оборудования, задание электрику. На&nbsp;стройке —
+            до&nbsp;черновой отделки, пока провода легко переложить. Проект остаётся у&nbsp;вас.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__num">3</span><h3 class="step__title">Монтаж и&nbsp;настройка</h3></div>
+        <div class="step__body">
+          <p>Электрики монтируют, я отвечаю на&nbsp;их вопросы. Потом настраиваю
+            Home Assistant, и&nbsp;мы вместе проверяем каждый сценарий по&nbsp;списку.</p>
+          <p>Если дом не&nbsp;в&nbsp;Казани, сервер и&nbsp;устройства ставит ваш электрик
+            по&nbsp;моей инструкции, а&nbsp;настраиваю я по&nbsp;сети.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__num">4</span><h3 class="step__title">Передача</h3></div>
+        <div class="step__body">
+          <p>Отдаю описание системы: что где стоит, как устроены сценарии, как
+            восстановить всё из&nbsp;резервной копии. Права администратора — у&nbsp;вас.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__num">5</span><h3 class="step__title">Поддержка, если нужна</h3></div>
+        <div class="step__body">
+          <p>Еженедельная проверка и&nbsp;отчёт. Можно и&nbsp;без неё: описания хватит,
+            чтобы вести систему самому или с&nbsp;другим специалистом.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="note note--plain">Работаю по&nbsp;договору. Цену называю после первого разговора, до&nbsp;начала работ.</p>
+    <p class="inline-cta"><a class="btn" href="https://t.me/timurv" target="_blank" rel="noopener">Рассказать о&nbsp;своём доме →</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Доступы, безопасность и&nbsp;ответственность</h2>
+    <div class="rows">
+      <div class="row">
+        <p class="lead">Система ваша</p>
+        <p>Оборудование, сервер, права администратора и&nbsp;резервные копии
+          принадлежат вам. Home Assistant бесплатный, абонентской платы нет.
+          Если я перестану отвечать, систему подхватит любой специалист
+          по&nbsp;Home Assistant: описание и&nbsp;доступы у&nbsp;вас.</p>
+      </div>
+      <div class="row">
+        <p class="lead">Мой доступ закрывается одной кнопкой</p>
+        <p>Подключаюсь через защищённый VPN под отдельной учётной записью.
+          Отключить её вы можете сами в&nbsp;любой момент.</p>
+      </div>
+      <div class="row">
+        <p class="lead">Что видит агент</p>
+        <p>Журналы и&nbsp;состояние устройств. Видео с&nbsp;камер не&nbsp;смотрит и&nbsp;сам
+          ничего не&nbsp;меняет: каждую правку решаю я. Журналы разбирает AI&#8209;модель
+          на&nbsp;внешнем сервере. Не&nbsp;хотите — проверяю вручную.</p>
+      </div>
+      <div class="row">
+        <p class="lead">Отвечаю я</p>
+        <p>Агент — инструмент. Если проверка что-то пропустила, это моя ошибка,
+          и&nbsp;разбираться буду я.</p>
+      </div>
+      <div class="row">
+        <p class="lead">Чего не&nbsp;обещаю</p>
+        <p>Что ничего никогда не&nbsp;сломается: устройства и&nbsp;обновления иногда
+          подводят. Обещаю другое: поломку покажет ближайшая проверка, а&nbsp;не&nbsp;случай
+          через полгода. Круглосуточной реакции тоже не&nbsp;обещаю. И&nbsp;умный дом
+          не&nbsp;заменяет охранную и&nbsp;пожарную сигнализацию: кран и&nbsp;датчики снижают
+          риск, но&nbsp;это не&nbsp;страховка.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Кому подходит</h2>
+    <div class="rows">
+      <div class="row">
+        <p class="lead">Подходит</p>
+        <p>Частный дом или большая квартира, на&nbsp;стройке или готовые. Вы хотите,
+          чтобы система стояла у&nbsp;вас, принадлежала вам и&nbsp;не&nbsp;требовала подписок.</p>
+      </div>
+      <div class="row">
+        <p class="lead">Не&nbsp;подходит</p>
+        <p>Нужно только включать свет голосом в&nbsp;одной комнате — это вы настроите
+          за&nbsp;вечер сами. Застройщикам и&nbsp;коммерческим объектам тоже не&nbsp;ко&nbsp;мне.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Что умеет мой дом</h2>
+    <div class="text">
+      <p>Всё из&nbsp;списка работает у&nbsp;меня. Сделать такое можно и&nbsp;у&nbsp;вас.</p>
+    </div>
+    <ul class="list">
+      <li>Все уехали — котёл переходит в&nbsp;эко. Кто-то вернулся — в&nbsp;комфорт.</li>
+      <li>Протечка: кран перекрывает воду, включается тревога, на&nbsp;телефон приходит сообщение.</li>
+      <li>Ночью свет в&nbsp;прихожей включается по&nbsp;движению и&nbsp;гаснет сам.</li>
+      <li>Уличный свет загорается на&nbsp;закате и&nbsp;гаснет на&nbsp;рассвете, без таймеров.</li>
+      <li>Ушли и&nbsp;забыли закрыть дверь — придёт сообщение.</li>
+      <li>Ворота открываются с&nbsp;телефона. Если открыты слишком долго — тоже сообщение.</li>
+      <li>Звонок у&nbsp;калитки и&nbsp;человек у&nbsp;калитки — push на&nbsp;телефон.</li>
+      <li>Бризер в&nbsp;спальне включается по&nbsp;уровню CO₂.</li>
+      <li>Полив сам считает, сколько воды нужно, по&nbsp;прогнозу погоды. Ударили
+        заморозки — сезон закрывается.</li>
+      <li>В&nbsp;доме холодно и&nbsp;у&nbsp;котла ошибка — тревога.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Если вы строитесь</h2>
+    <div class="text">
+      <p>Дороже всего в&nbsp;умном доме обходится переделка электрики. Сами
+        устройства беспроводные, но&nbsp;питание и&nbsp;сеть к&nbsp;ним идут по&nbsp;проводам.
+        До&nbsp;черновой отделки заложите:</p>
+    </div>
+    <ul class="list">
+      <li>нулевой провод к&nbsp;выключателям и&nbsp;глубокие подрозетники;</li>
+      <li>питание к&nbsp;шторам, окнам с&nbsp;приводом и&nbsp;домофону;</li>
+      <li>краны с&nbsp;электроприводом на&nbsp;вводе воды и&nbsp;питание 12&nbsp;В к&nbsp;ним;</li>
+      <li>счётчики воды с&nbsp;выходом данных и&nbsp;провода от&nbsp;них;</li>
+      <li>питание для датчиков присутствия и&nbsp;качества воздуха;</li>
+      <li>витую пару к&nbsp;точкам Wi-Fi, камерам и&nbsp;координатору Zigbee;</li>
+      <li>отдельный щит под сервер и&nbsp;слаботочное оборудование.</li>
+    </ul>
+    <div class="text">
+      <p>Полный список зависит от&nbsp;дома. Пришлите планировку — скажу, что добавить.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title">Кто я</h2>
+    <div class="text">
+      <p>Тимур Вафин. Почти 20 лет в&nbsp;разработке ПО, сооснователь студии
+        Flatstack и&nbsp;Казанской проектной мануфактуры.</p>
+      <p>В&nbsp;2024 году делал Yort — услугу беспроводного умного дома
+        на&nbsp;Home Assistant. Собрал каталог сценариев, чек-лист для электрика,
+        стандарты разработки с&nbsp;тестами. До&nbsp;договоров тогда не&nbsp;дошло,
+        наработки применяю в&nbsp;своём доме.</p>
+      <p>Чужих домов в&nbsp;портфолио пока нет, поэтому свой показываю так подробно.
+        К&nbsp;умному дому отношусь как к&nbsp;программе: резервные копии, тесты,
+        обновления по&nbsp;правилам. <a href="/">Подробнее обо&nbsp;мне&nbsp;→</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section__title section__title--key">С&nbsp;чего начать</h2>
+    <div class="text">
+      <p>Напишите в&nbsp;Telegram: что за&nbsp;дом, на&nbsp;каком он этапе и&nbsp;что хотите
+        автоматизировать. Если система уже есть — что в&nbsp;ней не&nbsp;устраивает.
+        Отвечу, с&nbsp;чего бы начал и&nbsp;нужен ли я вам вообще.</p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--fill" href="https://t.me/timurv" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+      <a class="btn" href="mailto:me@timurv.ru">me@timurv.ru</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__row">
+      <a class="chip chip--light" href="https://t.me/timurv" target="_blank" rel="noopener">Telegram @timurv</a>
+      <a class="chip chip--light" href="mailto:me@timurv.ru">me@timurv.ru</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
