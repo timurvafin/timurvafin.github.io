@@ -144,77 +144,60 @@
     </div>
     <p class="note">
       Строки кода не считаю. С агентами их становится больше всегда,
-      а задач до релиза доезжает столько же. Это видно в исследованиях ниже.
+      а задач до релиза доезжает почти столько же. Это видно в данных ниже.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <h2 class="section__title">Чего ждать: что показывают исследования</h2>
+    <h2 class="section__title">Чего ждать: данные 2026 года</h2>
     <div class="text">
       <p>
-        «В 4 раза больше PR» я не обещаю. Ни одно исследование с контрольной
-        группой такого не показало. Вот что есть на самом деле, включая
-        неудобные результаты.
+        Беру только 2026 год. Модели и агенты меняются каждые несколько
+        месяцев, и исследования 2025-го уже про другие инструменты.
+        «В 4 раза больше PR» не обещаю: кратный рост есть только в одном
+        кейсе, и там его дала перестройка ревью, а не сами агенты.
       </p>
     </div>
     <div class="rows">
       <div class="row">
         <div>
-          <p class="lead">Microsoft, 2026: Claude Code и Copilot CLI</p>
+          <p class="lead">Anthropic, команда Claude Code, май — сентябрь 2026</p>
+          <p class="row__src">Кейс вендора о себе: общий объём, не на инженера, метода нет. <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">claude.dev, 15.10.2026</a></p>
+        </div>
+        <div>
+          <p>Изменений в день в монорепо: <span class="num">~2 500</span> в мае, <span class="num">30 000+</span> в сентябре. В репозитории Claude Code с июня по сентябрь принятых PR стало <span class="num">больше чем вдвое</span>, доля откатов упала <span class="num">больше чем на 40%</span>.</p>
+          <p>Как: читать код стали машины. Перед PR второй агент проверяет diff, на каждом PR обязательный CI, людей в согласовании от нуля до двух по риску. Дальше флаги, постепенный релиз, быстрый откат. Каждый инцидент становится тестом для AI-ревьюера.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <p class="lead">Microsoft, январь — апрель 2026: Claude Code и Copilot CLI</p>
           <p class="row__src">Десятки тысяч инженеров, сравнение с расчётной контрольной группой. Авторы из Microsoft. <a href="https://arxiv.org/abs/2607.01418">arXiv 2607.01418</a></p>
         </div>
         <p><span class="num">+24%</span> принятых PR на инженера (95% интервал: от +14,5 до +33,7%). Эффект держится все 4 месяца наблюдения.</p>
       </div>
       <div class="row">
         <div>
-          <p class="lead">Cui и др.: Microsoft, Accenture, компания из Fortune 100</p>
-          <p class="row__src">4 867 разработчиков, три рандомизированных эксперимента, GitHub Copilot. MIT, Princeton, Wharton, Microsoft. <a href="https://papers.ssrn.com/abstract=4945566">SSRN 4945566</a></p>
+          <p class="lead">Гарвард, Chen и Stratton, данные по август 2026</p>
+          <p class="row__src">655 компаний, 720 тысяч сотрудников, GitHub и Jira до и после внедрения. Данные дал Jellyfish. <a href="https://fion.ac/jellyfish.pdf">PDF, версия 19.11.2026</a></p>
         </div>
-        <p><span class="num">+26%</span> завершённых задач (PR). У junior и новичков эффект сильный, у senior статистически не значим.</p>
+        <p>С агентами принятых PR <span class="num">+26%</span>, а закрытых задач в Jira только <span class="num">+14%</span>, на грани значимости. Путь PR от отправки на ревью до merge стал дольше на <span class="num">56%</span>.</p>
       </div>
       <div class="row">
         <div>
-          <p class="lead">Chen и Stratton, Гарвард, 2026</p>
-          <p class="row__src">655 компаний, 720 тысяч сотрудников, данные GitHub и Jira до и после внедрения. <a href="https://fion.ac/jellyfish.pdf">PDF</a></p>
+          <p class="lead">OpenAI, апрель — ноябрь 2026</p>
+          <p class="row__src">Бизнес-пользователи ChatGPT, вокруг выхода GPT-5.5, 5.6 и 6. Это данные об использовании, не о продуктивности. <a href="https://openai.com/index/the-demand-for-frontier-intelligence/">openai.com, 02.12.2026</a></p>
         </div>
-        <p>С агентами принятых PR <span class="num">+26%</span>, а закрытых задач в Jira только <span class="num">+14%</span>, и это на грани значимости. Путь PR от отправки на ревью до merge стал дольше на <span class="num">56%</span>.</p>
-      </div>
-      <div class="row">
-        <div>
-          <p class="lead">Google, 2024</p>
-          <p class="row__src">96 инженеров Google, рандомизированный эксперимент. <a href="https://arxiv.org/abs/2410.12944">arXiv 2410.12944</a></p>
-        </div>
-        <p>Задача решается примерно на <span class="num">21%</span> быстрее.</p>
-      </div>
-      <div class="row">
-        <div>
-          <p class="lead">METR, 2025</p>
-          <p class="row__src">16 опытных open-source разработчиков, 246 задач в их собственных репозиториях. Независимая некоммерческая организация. <a href="https://arxiv.org/abs/2507.09089">arXiv 2507.09089</a></p>
-        </div>
-        <p>С AI задачи заняли на <span class="num">19%</span> больше времени. Сами участники при этом считали, что ускорились на 20%.</p>
-      </div>
-      <div class="row">
-        <div>
-          <p class="lead">DORA 2024, Google Cloud</p>
-          <p class="row__src">Опрос 39 000+ специалистов, корреляция. <a href="https://services.google.com/fh/files/misc/2024_final_dora_report.pdf">Отчёт, рис. 10</a></p>
-        </div>
-        <p>На каждые +25% внедрения AI скорость поставки <span class="num">−1,5%</span>, стабильность <span class="num">−7,2%</span>. В отчёте 2025 года связь со скоростью стала положительной, а нестабильность по-прежнему растёт.</p>
-      </div>
-      <div class="row">
-        <div>
-          <p class="lead">Jellyfish и OpenAI, 2025</p>
-          <p class="row__src">500+ компаний, корреляция. Оба автора продают AI или аналитику. <a href="https://jellyfish.co/blog/jellyfish-openai-team-up-to-measure-impact-of-ai-coding-tools/">Блог Jellyfish</a></p>
-        </div>
-        <p>Команды, где AI используют все, делают 2,90 PR на инженера против 1,36 там, где не использует никто. Cycle time 12,7 часа против 16,7. Доля PR с исправлением багов 9,5% против 7,5%. Это не доказывает, что рост дал AI: сильные команды и так берут новое раньше.</p>
+        <p>Запросов к сильным reasoning-моделям на пользователя стало в <span class="num">3,5 раза</span> больше, всех запросов в 1,4 раза. Инженеры и IT обращаются к ним чаще остальных отделов.</p>
       </div>
     </div>
     <p class="note">
-      Если коротко: в строгих исследованиях кода и PR становится больше
-      примерно на четверть. До релиза доезжает меньше, потому что узкое место
-      переезжает в ревью, тесты и согласования. Поэтому я работаю со всей
-      цепочкой до релиза, а не только с тем, как пишется код.
+      Если коротко: сами по себе агенты дают примерно на четверть больше PR.
+      Без перестройки PR копятся в очереди на ревью, и до релиза доезжает
+      немногим больше, чем раньше. Кратный рост получается там, где
+      переделали ревью, проверки и релиз. Этим я и занимаюсь.
     </p>
   </div>
 </section>
@@ -267,13 +250,10 @@
       <li>Palantir, вакансия Forward Deployed Software Engineer: <a href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37">jobs.lever.co/palantir</a></li>
       <li>OpenAI, Colin Jarvis о модели FDE, The Next Web, 23.09.2026: <a href="https://thenextweb.com/news/openai-colin-jarvis-enterprise-ai-deployment-fde-humanx">thenextweb.com</a></li>
       <li>Anthropic, вакансия Forward Deployed Engineer, Applied AI (снята в июне 2026): <a href="https://builtin.com/job/forward-deployed-engineer/7698230">builtin.com</a></li>
+      <li>Osmani, Westlee Lunt, Wang, «How the Claude Code team does code review», 15.10.2026: <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">claude.dev</a></li>
       <li>Murphy-Hill и др., Microsoft, 2026: <a href="https://arxiv.org/abs/2607.01418">arxiv.org/abs/2607.01418</a></li>
-      <li>Cui, Demirer, Jaffe и др., Management Science: <a href="https://papers.ssrn.com/abstract=4945566">papers.ssrn.com/abstract=4945566</a></li>
       <li>Chen, Stratton, Harvard, версия 19.11.2026: <a href="https://fion.ac/jellyfish.pdf">fion.ac/jellyfish.pdf</a></li>
-      <li>Paradis и др., Google, 2024: <a href="https://arxiv.org/abs/2410.12944">arxiv.org/abs/2410.12944</a></li>
-      <li>METR, 2025: <a href="https://arxiv.org/abs/2507.09089">arxiv.org/abs/2507.09089</a>; обновление 02.2026: <a href="https://metr.org/blog/2026-02-24-uplift-update/">metr.org</a></li>
-      <li>DORA 2024: <a href="https://services.google.com/fh/files/misc/2024_final_dora_report.pdf">отчёт PDF</a>; DORA 2025: <a href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">отчёт PDF</a></li>
-      <li>Jellyfish и OpenAI, 2025: <a href="https://jellyfish.co/blog/jellyfish-openai-team-up-to-measure-impact-of-ai-coding-tools/">jellyfish.co</a></li>
+      <li>Mokski, Sarkar, OpenAI, «The demand for frontier intelligence», 02.12.2026: <a href="https://openai.com/index/the-demand-for-frontier-intelligence/">openai.com</a></li>
     </ul>
   </div>
 </section>
