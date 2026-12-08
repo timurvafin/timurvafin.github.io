@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дровница со стеллажом в цвет дома — под заказ, Казань</title>
+<meta name="description" content="Деревянная дровница со стеллажом под ваш размер и цвет дома. Разборный каркас 80×80, окраска в RAL, сборка на месте. Казань и пригород.">
+<link rel="canonical" href="https://timurv.ru/made/drovnitsa/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timurv.ru/made/drovnitsa/">
+<meta property="og:title" content="Дровница со стеллажом в цвет дома">
+<meta property="og:description" content="Под ваш размер и цвет. Разборный каркас, окраска в RAL, сборка на месте.">
+<meta property="og:image" content="https://timurv.ru/made/drovnitsa/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap&subset=cyrillic,latin">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  /* /made/drovnitsa/ — page-scoped rules on top of /styles.css (shared file untouched).
+     Palette follows the product: RAL 5001 navy + RAL 9003 white + birch. */
+  :root {
+    --navy: #1f3a56;      /* ≈ RAL 5001 */
+    --navy-ink: #14263a;
+    --paper: #f6f4ef;     /* warm white, ≈ RAL 9003 in daylight */
+    --wood: #c98b4e;      /* birch end grain */
+    --rule: #e3dfd6;
+    --measure: 40em;
+  }
+  body { background: var(--paper); }
+  main a { color: var(--navy); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
+
+  /* ---------- Hero: full-bleed photo ---------- */
+  .dh {
+    position: relative;
+    min-height: min(92vh, 860px);
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    background: var(--navy-ink) url(img/01.jpg) center 60% / cover no-repeat;
+  }
+  .dh::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20,38,58,.55) 0%, rgba(20,38,58,.05) 35%, rgba(20,38,58,.15) 55%, rgba(20,38,58,.85) 100%);
+  }
+  .dh > * { position: relative; }
+  .dh > .wrap { width: 100%; }
+  .dh__top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .dh__top a { color: #fff; text-decoration: none; }
+  .dh__top a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .dh__body { margin-top: auto; padding-bottom: 56px; }
+  .dh__kicker { margin: 0 0 16px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+  .dh__title { margin: 0 0 20px; max-width: 13em; font: 800 64px/1.02 Manrope, Arial, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+  .dh__lead { max-width: 34em; margin: 0 0 28px; font-size: 20px; line-height: 30px; }
+  .dh__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .dh__price { font-size: 18px; }
+  .dh__price b { font-size: 28px; font-weight: 800; }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 26px;
+    border: 0;
+    border-radius: 2px;
+    background: var(--wood);
+    color: var(--navy-ink);
+    font: 700 16px/24px Manrope, Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: #d89a5c; }
+  .btn--ghost { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+  .btn--ghost:hover { background: rgba(31,58,86,.06); }
+
+  /* ---------- Facts strip ---------- */
+  .stats { background: var(--navy); color: #fff; }
+  .stats ul { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; margin: 0; padding: 28px 0; list-style: none; }
+  .stats b { display: block; font-size: 26px; line-height: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .stats span { opacity: .8; font-size: 14px; line-height: 20px; }
+
+  /* ---------- Sections ---------- */
+  .sec { padding: 88px 0; }
+  .sec + .sec { border-top: 1px solid var(--rule); }
+  .sec__kicker { margin: 0 0 12px; color: var(--wood); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .sec__title { margin: 0 0 40px; max-width: 18em; font: 800 40px/46px Manrope, Arial, sans-serif; letter-spacing: -0.01em; color: var(--navy-ink); text-wrap: balance; }
+  .sec p { max-width: var(--measure); }
+
+  /* ---------- Configurator ---------- */
+  .cfg { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .cfg__stage { position: relative; margin: 0; background: #ddd; aspect-ratio: 1672 / 941; overflow: hidden; }
+  .cfg__stage img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
+  .cfg__badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; background: rgba(255,255,255,.92); color: var(--navy-ink); font-size: 13px; line-height: 20px; border-radius: 2px; }
+  .cfg__badge--real { background: var(--wood); }
+  .cfg__note { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 20px; }
+  .cfg fieldset { margin: 0 0 28px; padding: 0; border: 0; }
+  .cfg legend { margin-bottom: 12px; font-weight: 700; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 2px; background: #fff; cursor: pointer; font-size: 15px; }
+  .opt input:checked + span { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+  .opt input:focus-visible + span { outline: 2px solid var(--wood); outline-offset: 2px; }
+  .sw { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  .cfg__sum { margin: 0 0 16px; padding: 16px 0 0; border-top: 1px solid var(--navy); font-size: 15px; }
+  .cfg__hint { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 18px; }
+
+  /* ---------- Drawing ---------- */
+  .draw { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .draw svg { width: 100%; height: auto; display: block; }
+  .draw text { font: 500 13px Manrope, Arial, sans-serif; fill: var(--muted); }
+  .draw .t-strong { fill: var(--navy-ink); font-weight: 700; }
+
+  /* ---------- Rows: materials ---------- */
+  .rows { border-top: 1px solid var(--navy); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+  .row h3 { margin: 0; font-size: 18px; line-height: 26px; color: var(--navy-ink); }
+  .row p { margin: 0; }
+
+  /* ---------- Steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; padding-top: 16px; border-top: 2px solid var(--navy); }
+  .steps li::before { content: counter(s, decimal-leading-zero); display: block; margin-bottom: 12px; color: var(--wood); font: 800 32px/1 Manrope, Arial, sans-serif; }
+  .steps h3 { margin: 0 0 8px; font-size: 17px; line-height: 24px; color: var(--navy-ink); }
+  .steps p { margin: 0; font-size: 15px; line-height: 22px; }
+  .steps .when { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+  /* ---------- Price ---------- */
+  .price { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; }
+  .price__big { margin: 0 0 12px; font: 800 56px/1 Manrope, Arial, sans-serif; color: var(--navy-ink); font-variant-numeric: tabular-nums; }
+  .price ul { margin: 0; padding: 0 0 0 20px; }
+  .price li { margin-bottom: 8px; }
+
+  /* ---------- FAQ ---------- */
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq details:first-child { border-top: 1px solid var(--navy); }
+  .faq summary { padding: 18px 0; font-weight: 700; font-size: 18px; cursor: pointer; list-style: none; color: var(--navy-ink); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--wood); font-weight: 800; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0 0 18px; }
+
+  /* ---------- Final CTA ---------- */
+  .final { background: var(--navy); color: #fff; padding: 88px 0; }
+  .final .sec__title { color: #fff; }
+  .final p { max-width: var(--measure); }
+  .footer { background: var(--navy-ink); }
+
+  /* TODO-markers: visible only in the draft, remove before publish */
+  .todo { background: #ffe58a; color: #222; padding: 0 4px; }
+
+  @media (max-width: 960px) {
+    .dh__title { font-size: 40px; }
+    .dh__lead { font-size: 18px; line-height: 27px; }
+    .stats ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .sec { padding: 56px 0; }
+    .sec__title { font-size: 30px; line-height: 36px; margin-bottom: 28px; }
+    .cfg, .draw, .price { grid-template-columns: 1fr; gap: 28px; }
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .steps { grid-template-columns: 1fr; }
+    .price__big { font-size: 44px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .dh { min-height: min(88vh, 720px); background-position: 62% 60%; }
+    .stats b { font-size: 19px; line-height: 26px; }
+    .dh::before { background: linear-gradient(180deg, rgba(20,38,58,.55) 0%, rgba(20,38,58,.1) 25%, rgba(20,38,58,.8) 50%, rgba(20,38,58,.92) 100%); }
+    .dh__title { font-size: 34px; }
+  }
+</style>
+<!-- Яндекс Метрика: вставить счётчик, когда Тимур создаст его (ID → YM_ID ниже) -->
+</head>
+<body>
+
+<header class="dh">
+  <div class="wrap dh__top">
+    <a href="/">← Тимур Вафин</a>
+    <a href="#order" data-goal="nav_order">Обсудить заказ</a>
+  </div>
+  <div class="wrap dh__body">
+    <p class="dh__kicker">Под заказ · Казань и пригород</p>
+    <h1 class="dh__title">Дровница со&nbsp;стеллажом в&nbsp;цвет вашего дома</h1>
+    <p class="dh__lead">
+      Делаю из&nbsp;дерева под ваш навес: по&nbsp;вашим размерам, в&nbsp;цвета фасада.
+      Слева полки для садовых вещей, справа около тонны дров.
+    </p>
+    <div class="dh__cta">
+      <a class="btn tg" href="https://t.me/timurv" target="_blank" rel="noopener" data-goal="tg_click_hero">Прислать фото места в&nbsp;Telegram</a>
+      <span class="dh__price">от <b><span class="todo">___</span>&nbsp;₽</b> под ключ</span>
+    </div>
+  </div>
+</header>
+
+<section class="stats" aria-label="Коротко">
+  <div class="wrap">
+    <ul>
+      <li><b>3500×2000×700</b><span>габарит на фото, мм — делаю под ваш</span></li>
+      <li><b>≈2,2 м³</b><span>дров в правой секции, около тонны берёзы</span></li>
+      <li><b>80×80</b><span>каркас, разборный, на шпильках М10</span></li>
+      <li><b>2 слоя</b><span>краски в RAL вашего фасада</span></li>
+    </ul>
+  </div>
+</section>
+
+<main>
+
+<section class="sec" id="variants">
+  <div class="wrap">
+    <p class="sec__kicker">Варианты</p>
+    <h2 class="sec__title">Соберите свою</h2>
+    <div class="cfg">
+      <figure class="cfg__stage" aria-live="polite">
+        <img id="cfg-img" src="img/01.jpg" alt="Дровница со стеллажом под навесом: белый каркас, синие панели, справа поленница" width="1672" height="941">
+        <figcaption class="cfg__badge cfg__badge--real" id="cfg-badge">Фото готовой работы</figcaption>
+      </figure>
+      <form id="cfg" onsubmit="return false">
+        <fieldset>
+          <legend>Модули</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="layout" value="combo" checked><span>Стеллаж + дровница</span></label>
+            <label class="opt"><input type="radio" name="layout" value="wood"><span>Только дровница</span></label>
+            <label class="opt"><input type="radio" name="layout" value="shelves"><span>Только стеллаж</span></label>
+            <label class="opt"><input type="radio" name="layout" value="roller"><span>С роллетой</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Длина</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="width" value="2,5 м"><span>2,5 м</span></label>
+            <label class="opt"><input type="radio" name="width" value="3 м"><span>3 м</span></label>
+            <label class="opt"><input type="radio" name="width" value="3,5 м" checked><span>3,5 м</span></label>
+            <label class="opt"><input type="radio" name="width" value="свой размер"><span>Свой размер</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Цвет</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="color" value="синий RAL 5001 + белый" checked><span><i class="sw" style="background:#1f3a56"></i>Синий + белый</span></label>
+            <label class="opt"><input type="radio" name="color" value="графит + белый"><span><i class="sw" style="background:#3b3e42"></i>Графит + белый</span></label>
+            <label class="opt"><input type="radio" name="color" value="в цвет моего фасада"><span><i class="sw" style="background:conic-gradient(#c98b4e,#1f3a56,#7a8a6a,#c98b4e)"></i>Мой RAL</span></label>
+          </div>
+        </fieldset>
+        <p class="cfg__sum" id="cfg-sum"></p>
+        <a class="btn tg" id="cfg-send" href="https://t.me/timurv" target="_blank" rel="noopener" data-goal="tg_click_cfg">Отправить в&nbsp;Telegram</a>
+        <p class="cfg__hint">Текст заявки скопируется: вставьте его в&nbsp;чат и&nbsp;приложите фото места.</p>
+      </form>
+    </div>
+    <p class="cfg__note">«Фото готовой работы» — реальный снимок. Остальные варианты — визуализация: так они будут выглядеть у&nbsp;вас.</p>
+  </div>
+</section>
+
+<section class="sec" id="drawing">
+  <div class="wrap">
+    <p class="sec__kicker">Чертёж</p>
+    <h2 class="sec__title">Размеры работы на фото</h2>
+    <div class="draw">
+      <!-- Front view, 1 unit = 1 mm scaled by 0.2: 3500×2000 → 700×400 -->
+      <svg viewBox="-40 -40 840 500" role="img" aria-label="Вид спереди: длина 3500, высота 2000, проёмы 1255 и 2005 мм">
+        <g fill="none" stroke="#1f3a56" stroke-width="2">
+          <rect x="0" y="0" width="700" height="400" fill="#f6f4ef"/>
+          <!-- posts 80 mm = 16 -->
+          <rect x="0" y="0" width="16" height="400" fill="#fff"/>
+          <rect x="267" y="0" width="16" height="400" fill="#fff"/>
+          <rect x="684" y="0" width="16" height="400" fill="#fff"/>
+          <rect x="0" y="0" width="700" height="16" fill="#fff"/>
+          <rect x="0" y="384" width="700" height="16" fill="#fff"/>
+          <!-- left: shelves -->
+          <rect x="16" y="16" width="251" height="368" fill="#1f3a56" fill-opacity=".85"/>
+          <line x1="16" y1="122" x2="267" y2="122" stroke="#fff" stroke-width="4"/>
+          <line x1="16" y1="244" x2="267" y2="244" stroke="#fff" stroke-width="4"/>
+          <!-- right: firewood, slats -->
+          <g stroke="#1f3a56" stroke-opacity=".35" stroke-width="3">
+            <line x1="283" y1="40" x2="684" y2="40"/><line x1="283" y1="64" x2="684" y2="64"/><line x1="283" y1="88" x2="684" y2="88"/>
+          </g>
+          <g fill="#c98b4e" stroke="#a46b35" stroke-width="1">
+            <circle cx="300" cy="370" r="12"/><circle cx="326" cy="372" r="11"/><circle cx="352" cy="370" r="12"/><circle cx="380" cy="371" r="12"/><circle cx="407" cy="370" r="11"/><circle cx="433" cy="372" r="12"/><circle cx="460" cy="370" r="12"/><circle cx="487" cy="371" r="11"/><circle cx="513" cy="370" r="12"/><circle cx="540" cy="372" r="12"/><circle cx="567" cy="370" r="11"/><circle cx="593" cy="371" r="12"/><circle cx="620" cy="370" r="12"/><circle cx="646" cy="372" r="11"/><circle cx="670" cy="370" r="10"/>
+          </g>
+        </g>
+        <!-- dimensions -->
+        <g stroke="#6c6c6c" stroke-width="1">
+          <line x1="0" y1="430" x2="700" y2="430"/><line x1="0" y1="424" x2="0" y2="436"/><line x1="700" y1="424" x2="700" y2="436"/>
+          <line x1="16" y1="-18" x2="267" y2="-18"/><line x1="16" y1="-24" x2="16" y2="-12"/><line x1="267" y1="-24" x2="267" y2="-12"/>
+          <line x1="283" y1="-18" x2="684" y2="-18"/><line x1="283" y1="-24" x2="283" y2="-12"/><line x1="684" y1="-24" x2="684" y2="-12"/>
+          <line x1="730" y1="0" x2="730" y2="400"/><line x1="724" y1="0" x2="736" y2="0"/><line x1="724" y1="400" x2="736" y2="400"/>
+        </g>
+        <text x="350" y="452" text-anchor="middle" class="t-strong">3500</text>
+        <text x="141" y="-26" text-anchor="middle">проём 1255 · полки</text>
+        <text x="483" y="-26" text-anchor="middle">проём 2005 · дрова</text>
+        <text x="744" y="205" class="t-strong">2000</text>
+      </svg>
+      <div>
+        <p><b>Глубина 700&nbsp;мм</b> — поленья до&nbsp;400&nbsp;мм в&nbsp;один ряд, шкаф не&nbsp;выпирает из-под навеса.</p>
+        <p>Полки 1250×685 во&nbsp;всю глубину, просвет 605&nbsp;мм. Пол дровницы — доска с&nbsp;зазорами, снизу продувается.</p>
+        <p>Эти размеры — работа на&nbsp;фото. Под ваш навес чертёж делаю заново.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap">
+    <p class="sec__kicker">Как сделано</p>
+    <h2 class="sec__title">Без металлических уголков и&nbsp;мебельных компромиссов</h2>
+    <div class="rows">
+      <div class="row"><h3>Каркас</h3><p>Стойки 80×80 собраны из&nbsp;двух досок 40×80. Соединения «в&nbsp;полдерева», без уголков.</p></div>
+      <div class="row"><h3>Сборка</h3><p>Две рамы стягиваются шпильками М10 и&nbsp;нагелями. Конструкцию можно разобрать и&nbsp;перевезти.</p></div>
+      <div class="row"><h3>Опоры</h3><p>Регулируемые, выравнивают шкаф на&nbsp;плитке с&nbsp;уклоном. Дерево не&nbsp;стоит в&nbsp;воде.</p></div>
+      <div class="row"><h3>Дровница</h3><p>Задняя и&nbsp;боковая стенки — доска 20×95 с&nbsp;зазорами 25&nbsp;мм. Дрова проветриваются и&nbsp;сохнут.</p></div>
+      <div class="row"><h3>Защита</h3><p>Торцы стоек и&nbsp;низ — антисептик. Все детали окрашены до&nbsp;сборки, видимые поверхности — в&nbsp;два слоя, включая торцы.</p></div>
+      <div class="row"><h3>Цвет</h3><p>Любой RAL. На&nbsp;фото — белый RAL&nbsp;9003 и&nbsp;синий RAL&nbsp;5001 в&nbsp;цвет дома.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <p class="sec__kicker">Как заказать</p>
+    <h2 class="sec__title">Пять шагов от&nbsp;фото до&nbsp;поленницы</h2>
+    <ol class="steps">
+      <li><h3>Фото места</h3><p>Пришлите фото навеса или стены и&nbsp;примерные размеры.</p><p class="when"><span class="todo">срок?</span></p></li>
+      <li><h3>Эскиз и&nbsp;цена</h3><p>Рисую чертёж под ваше место, считаю точную цену.</p><p class="when"><span class="todo">срок?</span></p></li>
+      <li><h3>Замер и&nbsp;цвет</h3><p>Приезжаю, проверяю размеры, согласуем RAL.</p><p class="when"><span class="todo">срок?</span></p></li>
+      <li><h3>Изготовление</h3><p>Режу, собираю, крашу детали до&nbsp;сборки.</p><p class="when"><span class="todo">срок?</span></p></li>
+      <li><h3>Сборка на&nbsp;месте</h3><p>Привожу разобранной и&nbsp;собираю у&nbsp;вас.</p><p class="when"><span class="todo">срок?</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <p class="sec__kicker">Цена</p>
+    <h2 class="sec__title">Сколько стоит</h2>
+    <div class="price">
+      <div>
+        <p class="price__big">от <span class="todo">___</span>&nbsp;₽</p>
+        <p>За&nbsp;модуль «стеллаж + дровница» 3,5&nbsp;м под ключ: материалы, окраска, доставка и&nbsp;сборка в&nbsp;Казани.</p>
+      </div>
+      <div>
+        <p><b>Цена растёт, если:</b></p>
+        <ul>
+          <li>модуль длиннее или выше;</li>
+          <li>нужна роллета или дверцы;</li>
+          <li>нужна своя крыша — для места без навеса;</li>
+          <li>доставка за&nbsp;пределы Казани и&nbsp;пригорода.</li>
+        </ul>
+        <p><b>Оплата:</b> <span class="todo">схема оплаты?</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <p class="sec__kicker">Вопросы</p>
+    <h2 class="sec__title">Частые вопросы</h2>
+    <details><summary>Можно поставить без навеса?</summary><p>Модель на&nbsp;фото рассчитана на&nbsp;навес. Для открытого места добавлю свою крышу с&nbsp;уклоном — это отдельный чертёж и&nbsp;цена.</p></details>
+    <details><summary>Посереет ли дерево?</summary><p>Дерево закрыто краской со&nbsp;всех сторон, торцы и&nbsp;низ обработаны антисептиком. Через несколько сезонов краску, возможно, придётся подновить. <span class="todo">гарантия?</span></p></details>
+    <details><summary>Сколько дров помещается?</summary><p>В&nbsp;секции 2005&nbsp;мм — около 2,2&nbsp;складометра, это примерно тонна берёзы.</p></details>
+    <details><summary>Работаете за&nbsp;пределами Казани?</summary><p><span class="todo">география?</span> Конструкция разборная: везу на&nbsp;место и&nbsp;собираю там. Стоимость доставки считаю отдельно.</p></details>
+  </div>
+</section>
+
+</main>
+
+<section class="final" id="order">
+  <div class="wrap">
+    <h2 class="sec__title">Пришлите фото места — отвечу, что поместится</h2>
+    <p>Фото навеса или стены, примерные размеры и&nbsp;цвет фасада. Отвечу с&nbsp;эскизом и&nbsp;вилкой цены.</p>
+    <p><a class="btn tg" href="https://t.me/timurv" target="_blank" rel="noopener" data-goal="tg_click_final">Написать в&nbsp;Telegram @timurv</a></p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__row">
+      <a class="chip chip--light" href="https://t.me/timurv" target="_blank" rel="noopener" data-goal="tg_click_footer">Telegram @timurv</a>
+      <a class="chip chip--light" href="mailto:me@timurv.ru" data-goal="mail_click">me@timurv.ru</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var VARIANTS = {
+    combo:   { src: 'img/01.jpg',               real: true,  name: 'стеллаж + дровница', alt: 'Дровница со стеллажом под навесом: белый каркас, синие панели, справа поленница' },
+    wood:    { src: 'img/variant-drovnitsa.jpg', real: false, name: 'только дровница',    alt: 'Визуализация: широкая дровница на всю длину с решётчатыми стенками' },
+    shelves: { src: 'img/variant-shelves.jpg',   real: false, name: 'только стеллаж',     alt: 'Визуализация: стеллаж из трёх секций с полками и садовыми вещами' },
+    roller:  { src: 'img/variant-roller.jpg',    real: false, name: 'с роллетой',         alt: 'Визуализация: левая секция закрыта белой роллетой, справа дровница' }
+  };
+  // UTM source goes into the request text, so the dialog shows where the lead came from
+  var params = new URLSearchParams(location.search);
+  var source = params.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'прямой заход');
+
+  function goal(name) { try { if (window.ym && window.YM_ID) window.ym(window.YM_ID, 'reachGoal', name); } catch (e) {} }
+
+  var form = document.getElementById('cfg');
+  var img = document.getElementById('cfg-img');
+  var badge = document.getElementById('cfg-badge');
+  var sum = document.getElementById('cfg-sum');
+
+  function val(n) { return form.elements[n].value; }
+  function text() {
+    var v = VARIANTS[val('layout')];
+    return 'Здравствуйте! Интересует дровница: ' + v.name + ', длина ' + val('width') + ', цвет — ' + val('color') +
+      '. Фото места пришлю. (timurv.ru, ' + source + ')';
+  }
+  function render() {
+    var v = VARIANTS[val('layout')];
+    if (img.getAttribute('src') !== v.src) { img.src = v.src; img.alt = v.alt; }
+    badge.textContent = v.real ? 'Фото готовой работы' : 'Визуализация';
+    badge.className = 'cfg__badge' + (v.real ? ' cfg__badge--real' : '');
+    sum.textContent = 'Ваш вариант: ' + v.name + ', ' + val('width') + ', ' + val('color') + '.';
+  }
+  form.addEventListener('change', function () { render(); goal('cfg_change'); });
+  render();
+
+  // Preload variants after first paint
+  window.addEventListener('load', function () {
+    Object.keys(VARIANTS).forEach(function (k) { var i = new Image(); i.src = VARIANTS[k].src; });
+  });
+
+  document.getElementById('cfg-send').addEventListener('click', function () {
+    try { navigator.clipboard && navigator.clipboard.writeText(text()); } catch (e) {}
+  });
+  document.querySelectorAll('[data-goal]').forEach(function (a) {
+    a.addEventListener('click', function () { goal(a.getAttribute('data-goal')); });
+  });
+})();
+</script>
+
+</body>
+</html>
