@@ -76,6 +76,15 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .hero__about { margin: 0; }
+.hero__offer a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.hero__offer a:hover { text-decoration-thickness: 2px; }
+.hero__offer a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ---------- Chips ---------- */
 
