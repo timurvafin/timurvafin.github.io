@@ -18,31 +18,187 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap&subset=cyrillic,latin">
 <link rel="stylesheet" href="/styles.css">
 <style>
-  .fde-title { margin: 0 0 32px; font: 400 56px/62px Manrope, Arial, sans-serif; }
+  /* /fde/ — page-scoped rules on top of /styles.css (shared file untouched).
+     Borrowed: ink head rule + light row rules (Shape Up, Oxide),
+     numbered phases with a ruled "result" line (Zerohour, IBF),
+     horizontal sequence with top rules (Andrey Markin),
+     text measure ~65–70 chars (Linear method: 624–736px),
+     hanging tabular numbers (Linear). No shadows, fills, gradients or icons. */
+  :root {
+    --rule: #e6e6e6;   /* row hairline; --soft-border (#f0f0f0) is too faint for data rows */
+    --measure: 42em;   /* 672px at 16px: ~65–70 Cyrillic chars of Manrope */
+  }
+
+  /* ---------- Hero ---------- */
   .fde-back { color: #fff; text-decoration: none; margin-right: auto; }
-  .fde-back:hover { text-decoration: underline; }
+  .fde-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .fde-title {
+    margin: 0 0 40px;
+    max-width: 15em;
+    font: 400 56px/62px Manrope, Arial, sans-serif;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
   .fde-hero__lead { font-size: 20px; line-height: 30px; }
-  .rows { border-top: 1px solid var(--soft-border); }
+  .hero .grid p { max-width: var(--measure); }
+
+  /* ---------- Sections: one hairline between, even rhythm ---------- */
+  main .section { padding: 64px 0; }
+  main .section + .section { border-top: 1px solid var(--rule); }
+  .section__title { margin-bottom: 32px; }
+  .text p { max-width: var(--measure); }
+  .text + .rows { margin-top: 40px; }
+
+  /* ---------- Ruled rows: label | text, like a table without cells ---------- */
+  .rows { border-top: 1px solid var(--ink); }
   .row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--gap);
-    padding: 20px 0;
-    border-bottom: 1px solid var(--soft-border);
+    padding: 20px 0 22px;
+    border-bottom: 1px solid var(--rule);
   }
-  .row p { margin-bottom: 8px; }
+  .row p { margin: 0 0 8px; max-width: var(--measure); }
   .row p:last-child { margin-bottom: 0; }
+  .row > .lead { margin: 0; }
   .row__src { color: var(--muted); font-size: 14px; line-height: 20px; }
-  .row__src a { color: var(--blue); }
-  .num { color: var(--blue); font-weight: 700; }
-  .note { margin-top: 32px; padding: 24px; background: var(--soft-bg); border: 1px solid var(--soft-border); }
-  .sources { font-size: 14px; line-height: 22px; color: var(--muted); padding-left: 20px; }
-  .sources a { color: var(--blue); word-break: break-word; }
-  .text p { max-width: 760px; }
+  .rows--dense .row { padding: 14px 0; }
+
+  /* Stages with payment: hanging number before the stage name */
+  .rows--num { counter-reset: stage; }
+  .rows--num .row { counter-increment: stage; }
+  .rows--num .row > div:first-child { position: relative; padding-left: 40px; }
+  .rows--num .row > div:first-child::before {
+    content: counter(stage);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--blue);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Process: big numbered steps, same scale as company names on / ---------- */
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .step__head { display: flex; align-items: baseline; gap: 24px; }
+  .step__num,
+  .step__title { font: 400 48px/53px Manrope, Arial, sans-serif; }
+  .step__num { color: var(--blue); font-variant-numeric: tabular-nums; }
+  .step__title { margin: 0; }
+  .step__body { padding-top: 20px; }
+  .step__body p { margin: 0; max-width: var(--measure); }
+  .step__body .step__result {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ---------- Asides: left rule instead of a grey box ---------- */
+  .note {
+    margin: 32px 0 0;
+    padding: 2px 0 2px 20px;
+    border-left: 2px solid var(--blue);
+    max-width: var(--measure);
+  }
+  .note .lead { margin-bottom: 4px; }
+
+  /* ---------- Review pipeline: four stages left to right ---------- */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: flow;
+  }
+  .flow li {
+    counter-increment: flow;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  .flow li::before {
+    content: counter(flow, decimal-leading-zero);
+    display: block;
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .flow__title { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 700; }
+  .flow p { margin: 0; }
+
+  /* ---------- Data ---------- */
+  .num {
+    color: var(--blue);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  main a { color: var(--blue); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .row__src a, .sources a { overflow-wrap: anywhere; }
+
+  /* ---------- Sources: numbered, ruled, small ---------- */
+  .sources {
+    max-width: var(--measure);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: src;
+    border-top: 1px solid var(--ink);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .sources li {
+    position: relative;
+    padding: 8px 0 8px 32px;
+    border-bottom: 1px solid var(--rule);
+    counter-increment: src;
+  }
+  .sources li::before {
+    content: counter(src);
+    position: absolute;
+    top: 8px;
+    left: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Tablet ---------- */
   @media (max-width: 960px) {
-    .fde-title { font-size: 34px; line-height: 40px; }
+    .fde-title { margin-bottom: 24px; font-size: 34px; line-height: 40px; }
     .fde-hero__lead { font-size: 18px; line-height: 27px; }
-    .row { grid-template-columns: 1fr; gap: 8px; }
+    main .section { padding: 40px 0; }
+    .section__title { margin-bottom: 24px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .step { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 24px 0; }
+    .step__head { gap: 16px; }
+    .step__num,
+    .step__title { font-size: 32px; line-height: 38px; }
+    .step__body { padding-top: 0; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  }
+
+  /* ---------- Phone: 16px gutters, one column ---------- */
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    .fde-title { font-size: 30px; line-height: 36px; }
+    .flow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .rows--num .row > div:first-child { padding-left: 28px; }
   }
 </style>
 </head>
@@ -110,34 +266,40 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section__title">Как идёт работа</h2>
-    <div class="facts">
-      <div class="fact">
-        <p class="lead">1. Замер</p>
-        <p>Считаю исходные метрики по истории Git и трекера за 2–3 месяца, копить
-          новые данные не нужно. Смотрю, где теряется время: в коде, ревью, тестах
-          или согласованиях. Для службы безопасности описываю, какой код
-          и какие данные куда уходят.</p>
-        <p><b>Итог:</b> отчёт: исходные метрики и где команда теряет время.</p>
-      </div>
-      <div class="fact">
-        <p class="lead">2. Пилот</p>
-        <p>Одна команда работает с агентами каждый день: план, код, тесты.
-          Перестраиваю ревью: люди смотрят только рискованные PR (подробнее ниже). Пишу правила и скилы,
-          подключаю MCP-серверы под ваш код. Работаю над задачами вместе с командой.</p>
-        <p><b>Итог:</b> метрики пилотной команды рядом с исходными. По ним решаете,
-          идти дальше или остановиться.</p>
-      </div>
-      <div class="fact">
-        <p class="lead">3. Передача</p>
-        <p>Учу вашего сотрудника вести процесс без меня, помогаю перенести опыт
-          в соседние команды, повторяю замер.</p>
-        <p><b>Итог:</b> команда работает без меня, и метрики не падают.
-          Тогда работа закончена.</p>
-      </div>
-      <div class="fact">
-        <p class="lead">Сроки и загрузка</p>
-        <p>Зависят от размера команды, кода и того, как быстро дадут доступы. Работаю удалённо, на старте могу приехать.</p>
-      </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__head"><span class="step__num">1</span><h3 class="step__title">Замер</h3></div>
+        <div class="step__body">
+          <p>Считаю исходные метрики по истории Git и трекера за 2–3 месяца, копить
+            новые данные не нужно. Смотрю, где теряется время: в коде, ревью, тестах
+            или согласованиях. Для службы безопасности описываю, какой код
+            и какие данные куда уходят.</p>
+          <p class="step__result"><b>Итог:</b> отчёт: исходные метрики и где команда теряет время.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__num">2</span><h3 class="step__title">Пилот</h3></div>
+        <div class="step__body">
+          <p>Одна команда работает с агентами каждый день: план, код, тесты.
+            Перестраиваю ревью: люди смотрят только рискованные PR (подробнее ниже). Пишу правила и скилы,
+            подключаю MCP-серверы под ваш код. Работаю над задачами вместе с командой.</p>
+          <p class="step__result"><b>Итог:</b> метрики пилотной команды рядом с исходными. По ним решаете,
+            идти дальше или остановиться.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__head"><span class="step__num">3</span><h3 class="step__title">Передача</h3></div>
+        <div class="step__body">
+          <p>Учу вашего сотрудника вести процесс без меня, помогаю перенести опыт
+            в соседние команды, повторяю замер.</p>
+          <p class="step__result"><b>Итог:</b> команда работает без меня, и метрики не падают.
+            Тогда работа закончена.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="note">
+      <p class="lead">Сроки и загрузка</p>
+      <p>Зависят от размера команды, кода и того, как быстро дадут доступы. Работаю удалённо, на старте могу приехать.</p>
     </div>
   </div>
 </section>
@@ -145,7 +307,7 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section__title">Этапы и оплата</h2>
-    <div class="rows">
+    <div class="rows rows--num">
       <div class="row">
         <div>
           <p class="lead">Диагностика</p>
@@ -184,22 +346,22 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section__title">Гарантии</h2>
-    <div class="facts">
-      <div class="fact">
+    <div class="rows">
+      <div class="row">
         <p class="lead">Итог каждого этапа записан в договоре</p>
         <p>Отчёт, замер, инструкция. Этап закрываем актом. Если итога нет,
           следующий этап не начинаете и не оплачиваете.</p>
       </div>
-      <div class="fact">
+      <div class="row">
         <p class="lead">Остановиться можно после любого этапа</p>
         <p>Всё сделанное остаётся у вас: отчёты, правила, настройки, код.</p>
       </div>
-      <div class="fact">
+      <div class="row">
         <p class="lead">Возврат за диагностику</p>
         <p>Если в отчёте не будет исходных метрик по вашим данным, верну деньги
           целиком.</p>
       </div>
-      <div class="fact">
+      <div class="row">
         <p class="lead">Что не гарантирую</p>
         <p>Рост в N раз. Гарантирую замер по согласованным метрикам и право
           остановиться по его итогам. От вас нужно одно: доступ
@@ -221,28 +383,28 @@
         машины, а человека зовут только туда, где высокий риск.
       </p>
     </div>
-    <div class="facts">
-      <div class="fact">
-        <p class="lead">До PR</p>
+    <ol class="flow">
+      <li>
+        <h3 class="flow__title">До PR</h3>
         <p>Агент сам гоняет тесты, сборку и линтер. Второй агент с чистым контекстом проверяет diff, пока автор не переключился.</p>
-      </div>
-      <div class="fact">
-        <p class="lead">На каждом PR</p>
+      </li>
+      <li>
+        <h3 class="flow__title">На каждом PR</h3>
         <p>Обязательный CI, AI-ревью и проверка безопасности. Правила ревью
           лежат в REVIEW.md, туда же переносим замечания, которые люди повторяют.</p>
-      </div>
-      <div class="fact">
-        <p class="lead">Оценка риска</p>
+      </li>
+      <li>
+        <h3 class="flow__title">Оценка риска</h3>
         <p>По тому, какие файлы затронуты и велик ли PR, решаем, сколько нужно
           людей: ноль, один или два. Миграции БД, платежи, авторизацию
           и безопасность всегда смотрит человек.</p>
-      </div>
-      <div class="fact">
-        <p class="lead">После merge</p>
+      </li>
+      <li>
+        <h3 class="flow__title">После merge</h3>
         <p>Фича-флаги, постепенная выкатка, откат одной командой. Из каждого
           инцидента делаем тест для AI-ревьюера.</p>
-      </div>
-    </div>
+      </li>
+    </ol>
     <p class="note">
       Страхуемся по доле откатов и инцидентов: если она растёт, снова отдаём
       людям больше PR. У Anthropic с июня по сентябрь 2026 года принятых PR
@@ -254,7 +416,7 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section__title">Что меряем до и после</h2>
-    <div class="rows">
+    <div class="rows rows--dense">
       <div class="row"><p class="lead">PR на разработчика в неделю</p><p>Принятые (merged) PR из Git</p></div>
       <div class="row"><p class="lead">Время до первого коммита</p><p>От «взял задачу» в трекере до первого коммита по ней</p></div>
       <div class="row"><p class="lead">Ожидание ревью</p><p>От открытия PR до merge, отдельно — время до первого комментария</p></div>
@@ -373,25 +535,25 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section__title">Кому подходит</h2>
-    <div class="facts">
-      <div class="fact">
+    <div class="rows">
+      <div class="row">
         <p class="lead">Подходит</p>
         <p>Команда от 5 разработчиков. Есть Git и трекер с историей.
           Агентов уже купили, а заметной разницы нет. Руководство готово
           дать доступ к коду и решить вопрос с безопасностью.</p>
       </div>
-      <div class="fact">
+      <div class="row">
         <p class="lead">Не подходит</p>
         <p>Нужна стратегия на слайдах без изменений в работе. Или нужна
           гарантия роста в N раз: её не даю, обещаю честный замер.</p>
       </div>
-      <div class="fact">
+      <div class="row">
         <p class="lead">Где эффект будет меньше</p>
         <p>Старый зрелый код и опытная команда, которая знает его наизусть.
           Здесь агенты ускоряют слабее всего, иногда даже тормозят. Пилот
           покажет это на цифрах раньше, чем вы начнёте внедрять везде.</p>
       </div>
-      <div class="fact">
+      <div class="row">
         <p class="lead">С чего начать</p>
         <p>Напишите в <a href="https://t.me/timurv">Telegram @timurv</a> или
           на <a href="mailto:me@timurv.ru">me@timurv.ru</a>: сколько
@@ -406,7 +568,7 @@
 <section class="section">
   <div class="wrap">
     <h2 class="section__title">Источники</h2>
-    <ul class="sources">
+    <ol class="sources">
       <li>Palantir, вакансия Forward Deployed Software Engineer: <a href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37">jobs.lever.co/palantir</a></li>
       <li>OpenAI, Colin Jarvis о модели FDE, The Next Web, 23.09.2026: <a href="https://thenextweb.com/news/openai-colin-jarvis-enterprise-ai-deployment-fde-humanx">thenextweb.com</a></li>
       <li>Anthropic, вакансия Forward Deployed Engineer, Applied AI (снята в июне 2026): <a href="https://builtin.com/job/forward-deployed-engineer/7698230">builtin.com</a></li>
@@ -417,7 +579,7 @@
       <li>Murphy-Hill и др., Microsoft, 2026: <a href="https://arxiv.org/abs/2607.01418">arxiv.org/abs/2607.01418</a></li>
       <li>Chen, Stratton, Harvard, версия 19.11.2026: <a href="https://fion.ac/jellyfish.pdf">fion.ac/jellyfish.pdf</a></li>
       <li>Mokski, Sarkar, OpenAI, «The demand for frontier intelligence», 02.12.2026: <a href="https://openai.com/index/the-demand-for-frontier-intelligence/">openai.com</a></li>
-    </ul>
+    </ol>
   </div>
 </section>
 
