@@ -8,6 +8,8 @@
 - `assets/` — иконки, favicon, og-картинка; `name.svg` — исходник имени (в страницу вставлен инлайн, для анимации по буквам)
 - `assets/gsap.min.js` — GSAP 3 (вендор, без CDN); обновление: `curl -sSL -o assets/gsap.min.js https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js`
 - `assets/hero-anim.js` — анимация hero при загрузке; тот же таймлайн использует sting-видео в хабе (`projects/timurv-ru/video/`)
+- `robots.txt`, `sitemap.xml`, `llms.txt` — для поисковиков и AI-агентов; новую страницу добавь в `sitemap.xml` и `llms.txt`, при правке страницы обнови её `lastmod`
+- `404.html` — страница ошибки
 - `CNAME` — кастомный домен `timurv.ru`
 
 ## Локальный просмотр

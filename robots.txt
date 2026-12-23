@@ -1,0 +1,19 @@
+# Сайт открыт для поисковиков и AI-агентов: и для поиска, и для обучения.
+User-agent: *
+Allow: /
+
+# AI-краулеры названы явно, правило то же.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://timurv.ru/sitemap.xml
