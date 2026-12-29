@@ -45,7 +45,7 @@
     display: flex;
     flex-direction: column;
     color: #fff;
-    background: var(--navy-ink) url(img/01.jpg) center 60% / cover no-repeat;
+    background: var(--navy-ink) url(img/01.webp) center 60% / cover no-repeat;
   }
   .dh::before {
     content: "";
@@ -184,7 +184,7 @@
    "name": "Дровница со стеллажом под заказ",
    "description": "Деревянная дровница со стеллажом под размер места и цвет дома. Разборный каркас 80×80, окраска в RAL, сборка на месте.",
    "image": [
-    "https://timurv.ru/woodstore/img/01.jpg"
+    "https://timurv.ru/woodstore/img/01.webp"
    ],
    "material": "Дерево",
    "brand": {
@@ -253,7 +253,7 @@
     <h2 class="sec__title">Соберите свою</h2>
     <div class="cfg">
       <figure class="cfg__stage" aria-live="polite">
-        <img id="cfg-img" src="img/01.jpg" alt="Дровница со стеллажом под навесом: белый каркас, синие панели, справа поленница" width="1672" height="941">
+        <img id="cfg-img" src="img/01.webp" alt="Дровница со стеллажом под навесом: белый каркас, синие панели, справа поленница" width="1672" height="941">
         <figcaption class="cfg__badge cfg__badge--real" id="cfg-badge">Фото готовой работы</figcaption>
       </figure>
       <form id="cfg" onsubmit="return false">
@@ -425,10 +425,10 @@
 <script>
 (function () {
   var VARIANTS = {
-    combo:   { src: 'img/01.jpg',               real: true,  name: 'стеллаж + дровница', alt: 'Дровница со стеллажом под навесом: белый каркас, синие панели, справа поленница' },
-    wood:    { src: 'img/variant-drovnitsa.jpg', real: false, name: 'только дровница',    alt: 'Визуализация: широкая дровница на всю длину с решётчатыми стенками' },
-    shelves: { src: 'img/variant-shelves.jpg',   real: false, name: 'только стеллаж',     alt: 'Визуализация: стеллаж из трёх секций с полками и садовыми вещами' },
-    roller:  { src: 'img/variant-roller.jpg',    real: false, name: 'с роллетой',         alt: 'Визуализация: левая секция закрыта белой роллетой, справа дровница' }
+    combo:   { src: 'img/01.webp',               real: true,  name: 'стеллаж + дровница', alt: 'Дровница со стеллажом под навесом: белый каркас, синие панели, справа поленница' },
+    wood:    { src: 'img/variant-drovnitsa.webp', real: false, name: 'только дровница',    alt: 'Визуализация: широкая дровница на всю длину с решётчатыми стенками' },
+    shelves: { src: 'img/variant-shelves.webp',   real: false, name: 'только стеллаж',     alt: 'Визуализация: стеллаж из трёх секций с полками и садовыми вещами' },
+    roller:  { src: 'img/variant-roller.webp',    real: false, name: 'с роллетой',         alt: 'Визуализация: левая секция закрыта белой роллетой, справа дровница' }
   };
   // UTM source goes into the request text, so the dialog shows where the lead came from
   var params = new URLSearchParams(location.search);
